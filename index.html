@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roommate Expense Splitter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Roommate<br>Splitter</div>
+      <nav id="nav">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="add">Add expense</button>
+        <button data-view="history">History</button>
+        <button data-view="members">Members</button>
+      </nav>
+      <label class="me-picker">Viewing as
+        <select id="meSelect"></select>
+      </label>
+    </aside>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <h1>Dashboard</h1>
+        <label class="me-mobile">Viewing as <select id="meSelectMobile"></select></label>
+        <div class="stats">
+          <div class="stat"><span>Total room expenses</span><strong id="statTotal">0</strong></div>
+          <div class="stat"><span>Members</span><strong id="statMembers">0</strong></div>
+          <div class="stat"><span>I have paid</span><strong id="statPaid">0</strong></div>
+          <div class="stat" id="balanceCard"><span>My balance</span><strong id="statBalance">0</strong><small id="balanceNote"></small></div>
+        </div>
+        <div class="row">
+          <div class="card"><h2>Spending by category</h2><div id="chart"></div></div>
+          <div class="card"><h2>Who is owed what</h2><div id="balances"></div></div>
+        </div>
+        <div class="card"><h2>Recent transactions</h2><div id="recent"></div></div>
+        <div class="quick">
+          <button class="btn primary" data-go="add">+ Add expense</button>
+          <button class="btn ghost" id="loadSample">Load sample data</button>
+          <button class="btn ghost danger" id="resetAll">Clear everything</button>
+        </div>
+      </section>
+
+      <!-- ADD EXPENSE -->
+      <section id="view-add" class="view">
+        <h1>Add expense</h1>
+        <form id="expenseForm" class="card form" novalidate>
+          <label>Title<input id="fTitle" maxlength="60" placeholder="e.g. Electricity bill"></label>
+          <div class="two">
+            <label>Amount (₹)<input id="fAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+            <label>Date<input id="fDate" type="date"></label>
+          </div>
+          <div class="two">
+            <label>Category
+              <select id="fCategory">
+                <option>Rent</option><option>Electricity</option><option>Water</option>
+                <option>Internet</option><option>Groceries</option><option>Gas</option>
+                <option>Cleaning</option><option>Other</option>
+              </select>
+            </label>
+            <label>Paid by<select id="fPaidBy"></select></label>
+          </div>
+          <fieldset>
+            <legend>Shared between</legend>
+            <div id="fShared" class="checks"></div>
+          </fieldset>
+          <label>Description (optional)<textarea id="fDesc" rows="2" maxlength="200"></textarea></label>
+          <p class="hint">Sharing method: <strong>Equal split</strong>. More methods (custom, percentage, stay duration) arrive in Stage 2.</p>
+          <p id="formError" class="error" role="alert"></p>
+          <button class="btn primary" type="submit">Save expense</button>
+        </form>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="view-history" class="view">
+        <h1>History</h1>
+        <div id="history"></div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section id="view-members" class="view">
+        <h1>Members</h1>
+        <form id="memberForm" class="card form inline" novalidate>
+          <input id="mName" maxlength="30" placeholder="New member name" aria-label="New member name">
+          <button class="btn primary" type="submit">Add member</button>
+        </form>
+        <p id="memberError" class="error" role="alert"></p>
+        <div id="memberList"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button data-view="dashboard" class="active">Home</button>
+    <button data-view="add">Add</button>
+    <button data-view="history">History</button>
+    <button data-view="members">Members</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
